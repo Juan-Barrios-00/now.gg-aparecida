@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "RETRO games"
+version = "1.0.0"
+id = "artifacts/retro-games"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19094
+
+[services.development]
+run = "pnpm --filter @workspace/retro-games run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/retro-games", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/retro-games/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19094"
+BASE_PATH = "/"
