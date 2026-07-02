@@ -351,6 +351,203 @@ body{font-family:'Nunito',sans-serif;background:var(--navy);color:var(--white);}
 }
 
 /* ══════════════════════════════════════
+   GAME PLAY SCREENS
+══════════════════════════════════════ */
+
+#play {
+  background: #07072b;
+  overflow: hidden;
+}
+
+.game-play-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #07072b;
+  user-select: none;
+}
+
+.game-topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: #0c0c38;
+  border-bottom: 2px solid var(--magenta);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.game-quit-btn {
+  background: rgba(220, 50, 50, 0.85);
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  touch-action: manipulation;
+}
+.game-quit-btn:hover { background: #e53935; }
+
+.game-score-display {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.55rem, 1.8vw, 0.8rem);
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.game-canvas-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.game-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.portrait-canvas {
+  max-height: calc(100dvh - 140px);
+  width: auto;
+}
+
+/* Game overlay (start / game over) */
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(7, 7, 43, 0.88);
+  backdrop-filter: blur(4px);
+  z-index: 20;
+  padding: 1.5rem;
+}
+
+.game-overlay-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.1rem, 5vw, 2.2rem);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 20px var(--magenta), 4px 4px 0 rgba(0,0,0,0.5);
+  line-height: 1.4;
+}
+
+.game-overlay-score {
+  font-family: 'VT323', monospace;
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  color: var(--orange);
+  text-align: center;
+}
+
+.game-overlay-hint {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.game-start-btn {
+  background: linear-gradient(135deg, var(--magenta), #a020d0);
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 2rem;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.6rem, 2vw, 0.85rem);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 6px 0 #6a0099, 0 8px 20px rgba(200,0,255,0.4);
+  touch-action: manipulation;
+}
+.game-start-btn:hover { transform: translateY(-3px); filter: brightness(1.15); }
+.game-start-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #6a0099; }
+
+/* D-pad for Snake */
+.dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5rem;
+  flex-shrink: 0;
+  background: #0c0c38;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.dpad-row {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.dpad-btn {
+  width: 48px; height: 48px;
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: manipulation;
+  transition: background 0.1s;
+}
+.dpad-btn:active { background: rgba(255,255,255,0.25); }
+.dpad-center { width: 48px; height: 48px; }
+
+/* Action buttons (Pong, Breakout, Space, Racing, Soccer) */
+.action-btns {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: #0c0c38;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+.space-btns { gap: 0.5rem; }
+.soccer-btns { gap: 0.5rem; }
+
+.action-btn {
+  min-width: 64px; height: 52px;
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: manipulation;
+  transition: background 0.1s;
+  flex: 1;
+  max-width: 120px;
+}
+.action-btn:active { background: rgba(255,255,255,0.28); }
+.big-btn { min-width: 90px; font-size: 1.6rem; }
+.fire-btn { background: rgba(200,0,50,0.25); border-color: rgba(255,50,80,0.5); flex: 1.5; }
+.fire-btn:active { background: rgba(200,0,50,0.5); }
+
+/* Hide mobile controls on desktop */
+@media (hover: hover) and (pointer: fine) {
+  .dpad, .action-btns { display: none; }
+}
+
+/* ══════════════════════════════════════
    RESPONSIVE BREAKPOINTS
 ══════════════════════════════════════ */
 
